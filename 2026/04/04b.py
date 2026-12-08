@@ -50,5 +50,5 @@ for barcode in lines:
 
 print(total)
 
-# 5953 is too low
-# 8589 is too high
+# Idea: Scan left-to-right, see if repeating substring works with legible
+#       colors. If so, check combinations of illegible colors.

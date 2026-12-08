@@ -46,3 +46,21 @@ for t in trees:
 
 print(squares)
 # print(len(squares))
+
+
+# Idea: For each tree, see if there are three other trees such that:
+#       Two other tree are N steps away
+#       One other tree is N*2 steps away
+#
+#       Ignore trees "above" the starting tree so we don't look backward
+#
+#       Do we have to check candidates to make sure they're actually squares?
+
+# Idea: For each tree, do the same search as in the non-rotated case as well
+#       as each rotated step
+#
+#       How do we define "rotation" in the general case?
+#       UL: X+1
+#       UR: Y+1
+#       LL: Y-1
+#       LR: X-1
