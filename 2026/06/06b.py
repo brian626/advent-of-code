@@ -1,3 +1,4 @@
+from dijkstra import dijkstra
 
 lines = []
 
@@ -13,7 +14,7 @@ class Node:
         self.others = otherList.split(',')
 
     def __str__(self):
-        return f'{self.id}, {self.others}'
+        return f'{self.id}, {self.others})'
 
 grid: list[Node] = []
 
@@ -58,24 +59,61 @@ cornerNodes = [n for n in grid if len(n.others) == 2]
 edgeNodes = [n for n in grid if len(n.others) == 3]
 interiorNodes = [n for n in grid if len(n.others) == 4]
 
-while len(interiorNodes) > 1:
-    print(len(grid), len(cornerNodes), len(edgeNodes), len(interiorNodes), flush=True)
+adjacencyGraph = {}
+for node in grid:
+    neighbors = {}
+    for n in node.others:
+        neighbors[n] = 1
+    adjacencyGraph[node.id] = neighbors
 
-    # for cn in cornerNodes:
-    #     for i in interiorNodes:
-    #         i.others = [n for n in i.others if i.id != cn.id]
+# print(adjacencyGraph)
 
-    edgeValues = [e.id for e in edgeNodes]
+def shortestPath(predecessors, target) -> list:
+        path = []
+        current_node = target
 
-    for i in interiorNodes:
-        print(f'trimming edges from {i}')
-        i.others = [n for n in i.others if n not in edgeValues]
-        print(f'trimmed edges, now {i}')
+        # Backtrack from the target node using predecessors
+        while current_node:
+            path.append(current_node)
+            current_node = predecessors[current_node]
 
-    grid = interiorNodes
+        # Reverse the path and return it
+        path.reverse()
 
-    cornerNodes = [n for n in grid if len(n.others) == 2]
-    edgeNodes = [n for n in grid if len(n.others) == 3]
-    interiorNodes = [n for n in grid if len(n.others) == 4]
+        return path
 
-print(interiorNodes[0])
+
+for cn in cornerNodes:
+    shortestDistances, predecessors = dijkstra(adjacencyGraph, cn.id)
+
+    if ((shortestDistances['2'] - shortestDistances['1'] == 11) and
+        (shortestDistances['3'] - shortestDistances['2'] == 3)):
+        print(f'success with corner node {cn}')
+        print(shortestDistances['1'])
+        print(shortestDistances['2'])
+        print(shortestDistances['3'])
+        # print(predecessors)
+        # print(shortest_distances['2026'])
+
+        # light1 = [n for n in grid if id == '1'][0]
+        # light1.x = 47
+        # light1.y = 30
+
+        # light2 = [n for n in grid if id == '2'][0]
+        # light2.x = 29
+        # light2.y = 59
+
+        # light3 = [n for n in grid if id == '3'][0]
+        # light3.x = 56
+        # light3.y = 35
+
+        # path = shortestPath(predecessors, '1')
+        # print(path)
+        # path = shortestPath(predecessors, '2')
+        # print(path)
+        # path = shortestPath(predecessors, '3')
+        # print(path)
+        # path = shortestPath(predecessors, '2026')
+        # print(path)
+
+        break
